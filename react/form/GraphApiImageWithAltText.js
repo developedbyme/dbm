@@ -99,6 +99,8 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
     }
 
     _valueUpdated() {
+        console.log("_valueUpdated");
+
         let imageData = this.getPropValue("value");
 
         if(imageData && imageData.altText && imageData.altText !== this.item.altText) {
@@ -214,20 +216,22 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
     }
 
     removeImage() {
-        this.item.value = null;
+        console.log("removeImage");
+        console.log(this.item.properties, this);
+
+        this.getDynamicProp("value").getMostUpstreamProperty().value = null;
 
         return this;
     }
 
     uploadImage(aFile) {
             
-                let graphApi = Dbm.getInstance().repository.getItem("graphApi").controller;
+        let graphApi = Dbm.getInstance().repository.getItem("graphApi").controller;
     
-                let preSign = graphApi.requestData("fileUpload", {"fileName": aFile.name, "mimeType": aFile.type});
+        let preSign = graphApi.requestData("fileUpload", {"fileName": aFile.name, "mimeType": aFile.type});
         
-                Dbm.flow.addDirectUpdateCommand(preSign.getProperty("status"), Dbm.commands.callFunction(this._statusChanged.bind(this), [preSign, aFile]));
-            
-        }
+        Dbm.flow.addDirectUpdateCommand(preSign.getProperty("status"), Dbm.commands.callFunction(this._statusChanged.bind(this), [preSign, aFile])); 
+    }
     
         _statusChanged(aPreSign, aFile) {
             console.log("_statusChanged");
