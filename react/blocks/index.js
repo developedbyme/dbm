@@ -352,7 +352,7 @@ export const registerAllBlocks = function() {
             Dbm.react.admin.editor.fields.EditorBlocks.el({"name": "content"}),
         );
 
-        registerBlockEditor(Dbm.react.blocks.section.ColoredBackgroundSection.BLOCK_IDENTIFIER, "Section / Colored background", editor, {}, {});
+        registerBlockEditor(Dbm.react.blocks.section.ColoredBackgroundSection.BLOCK_IDENTIFIER, "Section / Colored background", editor, {}, {"content": true});
     }
 
     {
@@ -365,7 +365,7 @@ export const registerAllBlocks = function() {
             Dbm.react.admin.editor.fields.EditorBlocks.el({"name": "content"}),
         );
 
-        registerBlockEditor(Dbm.react.blocks.section.ImageAndContent.BLOCK_IDENTIFIER, "Section / Image and content", editor, {}, {});
+        registerBlockEditor(Dbm.react.blocks.section.ImageAndContent.BLOCK_IDENTIFIER, "Section / Image and content", editor, {}, {"content": true});
     }
 
     {
@@ -416,12 +416,14 @@ export const registerAllBlocks = function() {
         let buttonTypes = [];
         {
             let button = new Dbm.repository.Item();
+            button.setId("primary");
             button.setValue("type", "primary");
             button.setValue("name", "Primary");
             buttonTypes.push(button);
         }
         {
             let button = new Dbm.repository.Item();
+            button.setId("secondary");
             button.setValue("type", "secondary");
             button.setValue("name", "Secondary");
             buttonTypes.push(button);
@@ -433,8 +435,17 @@ export const registerAllBlocks = function() {
                     createElement("div", {"className": "standard-field flex-row vertically-center-items"},
                         createElement("div", {"className": "flex-row-item flex-no-resize"},
                             createElement(Dbm.react.form.EditObjectProperty, {"value": Dbm.react.source.item("properties.value"), "path": "type"},
-                                createElement(Dbm.react.form.CustomSelection, {"value": Dbm.react.source.contextVariable("value"), "items": buttonTypes, "path": "type"},
-                                    createElement("div", {"data-slot": "button", "className": "standard-field-padding"}, "Select type"),
+                                createElement(Dbm.react.form.CustomSelection, {"value": Dbm.react.source.contextVariable("value"), "items": buttonTypes, "path": "type", "position": "right"},
+                                    createElement("div", {"data-slot": "button", "className": "standard-field-padding"},
+                                        Dbm.react.area.HasData.el({check: Dbm.react.source.contextVariable("value")},
+                                            Dbm.react.context.AddItemToContext.el({item: Dbm.react.source.contextVariable("selectedItem")}, 
+                                                Dbm.react.div("", Dbm.react.text.text(Dbm.react.source.item("name")))
+                                            )
+                                        ),
+                                        Dbm.react.area.HasData.el({check: Dbm.react.source.contextVariable("value"), checkType: "invert/default"},
+                                            Dbm.react.div("", Dbm.react.text.translatedText("Select type"))
+                                        ),
+                                    ),
                                     createElement("div", {},
                                         createElement(Dbm.react.area.List, {items: Dbm.react.source.contextVariable("rows"), as: "row"},
                                             createElement(Dbm.react.context.AddItemToContext, {
@@ -459,7 +470,7 @@ export const registerAllBlocks = function() {
                 )
             ),
         );
-        let block = registerBlock("content/buttons", "Buttons", createElement(Dbm.react.blocks.content.Buttons), editor, {}, {});
+        let block = registerBlock("content/buttons", "Buttons", createElement(Dbm.react.blocks.content.Buttons), editor, {}, {"buttons": true});
     }
 
     Dbm.react.blocks.content.PageTitleHeader_static.registerBlock();
