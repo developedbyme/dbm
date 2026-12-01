@@ -121,6 +121,13 @@
   );
 }
 
+.editor-block-array-field-item-line {
+    width: 5px;
+    height: 100%;
+    background-color: #608be1;
+    border-radius: 9999px;
+}
+
 .image.editor-preview {
     width: 120px;
     height: 120px;

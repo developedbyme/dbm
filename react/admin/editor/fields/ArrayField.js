@@ -66,11 +66,14 @@ export default class ArrayField extends Dbm.react.BaseObject {
 
 
         return this._createMainElement(Dbm.react.form.EditArray, {value: this.item.properties.value},
-            React.createElement("div", {"className": "flex-row small-item-spacing"}, 
-                React.createElement("div", {"className": "flex-row-item flex-resize"},
+            React.createElement("div", {"className": "flex-row small-item-spacing"},
+                React.createElement("div", {"className": "flex-no-resize flex-column"},
+                    Dbm.react.div("editor-block-array-field-item-line")
+                ),
+                React.createElement("div", {"className": "flex-resize"},
                     this.getPropValue("children")
                 ),
-                React.createElement("div", {"className": "flex-row-item flex-no-resize"},
+                React.createElement("div", {"className": "flex-no-resize"},
                     React.createElement("div", {className: "spacing small"}),
                     React.createElement(Dbm.react.interaction.ConfirmButton, {"command": this._getScopedCallFunctionCommand(this._removeItem, [Dbm.react.source.contextVariable("arrayEditor"), Dbm.react.source.contextVariable("item")])},
                         React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/delete.svg", "className": "background-contain text-row-icon icon-color:action cursor-pointer"}),
@@ -86,7 +89,7 @@ export default class ArrayField extends Dbm.react.BaseObject {
             React.createElement("div", {"data-slot": "spacing", className: "spacing small"}),
             React.createElement("div", {"data-slot": "after", "className": "flex-row"},
                 React.createElement("div", {className: "spacing small"}),
-                React.createElement("div", {"className": "flex-row-item"},
+                React.createElement("div", {"className": ""},
                     React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._add.bind(this), [Dbm.react.source.contextVariable("arrayEditor")])},
                         React.createElement("div", {className: "action-button action-button-padding"}, "Add")
                     )

@@ -21,6 +21,7 @@ export default class EditArray extends Dbm.react.BaseObject {
         let beforeElement = slots.before;
         let afterElement = slots.after;
         let mainChildren = slots.main;
+        let spacingChildren = slots.spacing;
 
         if(!beforeElement) {
             beforeElement = null;
@@ -33,7 +34,8 @@ export default class EditArray extends Dbm.react.BaseObject {
             React.createElement(Dbm.react.context.AddContextVariables, {"values": {"arrayEditor": this._arrayValues}},
                 beforeElement,
                 React.createElement(Dbm.react.area.List, {"items": this.item.properties.rows},
-                    mainChildren
+                    mainChildren,
+                    spacingChildren
                 ),
                 afterElement
             )
