@@ -256,8 +256,8 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
                     headers: new Headers(headers),
                     body: aFile
                  }).then(() => {
-                    this.item.value = {id: aPreSign.data.id, url: aPreSign.data.publicUrl, resizeUrl: aPreSign.data.publicResizeUrl, identifier: aPreSign.data.identifier};
-                    console.log("Uploaded", this.item.value);
+                    this.getDynamicProp("value").getMostUpstreamProperty().value = {id: aPreSign.data.id, url: aPreSign.data.publicUrl, resizeUrl: aPreSign.data.publicResizeUrl, identifier: aPreSign.data.identifier};
+                    console.log("Uploaded", this.getDynamicProp("value").value);
                     //METODO: send update to editor
                  })
     
