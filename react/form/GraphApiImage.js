@@ -5,61 +5,52 @@ export default class GraphApiImage extends Dbm.react.BaseObject {
     _construct() {
         super._construct();
 
+        this.item.requireProperty("selectMode", "overview");
+        this.item.requireProperty("libraryOpen", false);
         let value = this.getDynamicProp("value", null);
-        this._callback_fileChangedBound = this._callback_fileChanged.bind(this);
 
-
-        let imageElement = React.createElement("div", {className: "flex-row small-item-spacing"},
-            React.createElement("div", {className: "flex-row-item flex-resize"},
-                React.createElement(Dbm.react.admin.SelectedImage, {id: value})
-            ),
-            React.createElement("div", {className: "flex-row-item flex-no-resize"},
-                React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+        let imageElement = Dbm.react.div("file-drop-area file-drop-area-padding",
+            Dbm.react.div("flex-row small-item-spacing",
+                Dbm.react.div("flex-resize",
+                    Dbm.react.admin.SelectedImage.el({id: value})
+                ),
+                Dbm.react.div("flex-no-resize",
+                    React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+                )
             )
         );
 
-        this.item.requireProperty("selectMode", "overview");
-
-        let uploadElement = React.createElement("div", {className: "flex-row small-item-spacing halfs"},
-            React.createElement("div", {className: "flex-row-item"},
-                React.createElement("input", {"type": "file", onChange: this._callback_fileChangedBound, className: "full-width"})
-            ),
-            React.createElement("div", {className: "flex-row-item"},
-                React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.setProperty(this.item.properties.selectMode, "library")}, 
-                    React.createElement("div", {className: "flex-row-item"}, "Select from library")
-                )
-            ),
+        let uploadElement = React.createElement(Dbm.react.form.FileDropArea, {"skipClick": true, changeCommands: this._getScopedCallFunctionCommand(this.uploadImage, [Dbm.core.source.event("0")])},
+            React.createElement("div", {className: "flex-row"},
+                React.createElement("div", {className: "flex-resize half"},
+                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callScopedFunction(Dbm.react.source.contextVariable("fileSelection").addLogs(), "selectFiles")}, 
+                        React.createElement("div", {className: "file-drop-area-padding"},
+                            React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/upload.svg", "className": "file-drop-area-icon background-contain"}),
+                            Dbm.react.spacing("micro"),
+                            React.createElement("div", {className: "text-align-center"}, "Upload image")
+                        )
+                    )
+                ),
+                React.createElement("div", {className: "flex-no-resize flex-column"},
+                    React.createElement("div", {className: "flex-resize"}),
+                    React.createElement("div", {className: "flex-no-resize"}, "or"),
+                    React.createElement("div", {className: "flex-resize"}),
+                ),
+                React.createElement("div", {className: "flex-resize half"},
+                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.setProperty(this.item.properties.libraryOpen, true)}, 
+                        React.createElement("div", {className: "file-drop-area-padding"}, 
+                            React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/image-library.svg", "className": "file-drop-area-icon background-contain"}),
+                            Dbm.react.spacing("micro"),
+                            React.createElement("div", {className: "text-align-center"}, "Select from library")
+                        )
+                    )
+                ),
+            )
         );
 
-        let libraryElement = React.createElement("div", {}, 
-            React.createElement(Dbm.react.admin.SelectImageFromLibrary, {selectedCommands: [
-                Dbm.commands.callFunction(this._imageSelected.bind(this), [Dbm.core.source.event()]),
-                Dbm.commands.setProperty(this.item.properties.selectMode, "overview")
-            ]})
-        );
-
-        let selectSwitch = Dbm.flow.updatefunctions.logic.switchValue(this.item.properties.selectMode).setDefaultValue(uploadElement).addCase("library", libraryElement);
-
-        let selectElement = React.createElement("div", {},
-            React.createElement(Dbm.react.area.InsertElement, {element: selectSwitch.output.properties.value})
-        );
-
-        let elementSwitch = Dbm.flow.updatefunctions.logic.switchValue(value).setDefaultValue(imageElement).addCase(null, selectElement);
+        let elementSwitch = Dbm.flow.updatefunctions.logic.switchValue(value).setDefaultValue(imageElement).addCase(null, uploadElement).addCase(undefined, uploadElement);
 
         this.item.requireProperty("element", null).connectInput(elementSwitch.output.properties.value);
-    }
-
-    _callback_fileChanged(aEvent) {
-        console.log("_callback_fileChanged");
-        console.log(aEvent, aEvent.target.files);
-
-        let files = aEvent.target.files;
-        if(files.length > 0) {
-            let fileUploader = new Dbm.graphapi.webclient.admin.ImageUploader();
-            fileUploader.setFile(files[0]);
-            Dbm.flow.addUpdateCommandWhenMatched(fileUploader.item.properties.status, 1, Dbm.commands.callFunction(this._imageUploaded.bind(this), [fileUploader]));
-            fileUploader.uploadImage();
-        }
     }
 
     _imageUploaded(aUploader) {
@@ -80,12 +71,27 @@ export default class GraphApiImage extends Dbm.react.BaseObject {
         this.getDynamicProp("value").getMostUpstreamProperty().value = null;
     }
 
+    uploadImage(aFile) {
+        let fileUploader = new Dbm.graphapi.webclient.admin.ImageUploader();
+        fileUploader.setFile(aFile);
+        Dbm.flow.addUpdateCommandWhenMatched(fileUploader.item.properties.status, Dbm.loading.LoadingStatus.LOADED, this._getScopedCallFunctionCommand(this._imageUploaded, [fileUploader]));
+        fileUploader.uploadImage();
+    }
+
     _renderMainElement() {
 
         let value = this.getDynamicProp("value");
 
-        return this._createMainElement("div", {"className": "standard-field standard-field-padding"},
-            React.createElement(Dbm.react.area.InsertElement, {element: this.item.properties.element})
+        return this._createMainElement("div", {"className": "skip-editor-drop"},
+            React.createElement(Dbm.react.area.InsertElement, {element: this.item.properties.element}),
+            React.createElement(Dbm.react.area.ModalDialog, {"open": this.item.properties.libraryOpen, "className": "image-library-modal-dialog"},
+                React.createElement(Dbm.react.interaction.ClickOutsideTrigger, {"commands": Dbm.commands.setProperty(this.item.properties.libraryOpen, false)},
+                    React.createElement(Dbm.react.admin.SelectImageFromLibrary, {selectedCommands: [
+                        Dbm.commands.callFunction(this._imageSelected.bind(this), [Dbm.core.source.event()]),
+                        Dbm.commands.setProperty(this.item.properties.libraryOpen, false)
+                    ]})
+                )
+            )
         );
     }
 }

@@ -42,6 +42,10 @@
     padding: 5px 11px;
 }
 
+.help-section-row-answer {
+    background-color: var(--help-section-row-question-background-color, #FFFFFF);
+}
+
 .help-section-row-answer-padding {
     padding: 5px 11px;
 }

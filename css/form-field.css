@@ -1,4 +1,5 @@
 .standard-field {
+    background-color: var(--standard-field-background-color, #FFFFFF);
     border: 1px solid var(--standard-field-border-color, #797979);
     border-radius: var(--standard-field-border-radius, 5px);
     font-size: var(--standard-field-size, 18px);

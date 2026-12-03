@@ -3,6 +3,42 @@ import Dbm from "../../../index.js";
 export {default as DecodeBaseObject} from "./DecodeBaseObject.js";
 export {default as Relations} from "./Relations.js";
 
+export const createItemTree = function(aItems, aParent = null, aItemName = "forItem") {
+
+    let returnArray = [];
+
+    let currentArray = aItems;
+    let currentArrayLength = currentArray.length;
+    for(let i = 0; i < currentArrayLength; i++) {
+        let currentData = currentArray[i];
+        let item = new Dbm.repository.Item();
+        item.setId("_hierarchy" + Dbm.getInstance().getNextId());
+
+        item.setValue(aItemName, Dbm.repository.getItem(currentData["id"]));
+        item.setValue("parent", aParent);
+        item.setValue("children", createItemTree(currentData["children"], item, aItemName));
+
+        returnArray.push(item);
+    }
+
+    return returnArray;
+}
+
+export const linkUpOrder = function(aItem, aOrderField = "order", aAs = "hierarchy") {
+
+    let item = new Dbm.repository.Item();
+    item.setId("_hierarchyRoot" + Dbm.getInstance().getNextId());
+    item.setValue("forItem", null);
+    item.setValue("parent", null);
+    item.setValue("children", createItemTree(aItem[aOrderField], item));
+
+    aItem.setValue(aAs, item);
+}
+
+export const createLinkUpOrderCommand = function(aOrderField = "order", aAs = "hierarchy") {
+    return Dbm.commands.callFunction(Dbm.graphapi.webclient.decode.linkUpOrder, [Dbm.core.source.event("item"), aOrderField, aAs]);
+}
+
 export const setupDefaultDecoder = function(aName, aFields = [], aSingleLinks = [], aMultipleLinks = [], aSetupCommands = []) {
     let decodePrefix = "graphApi/decode/";
 
@@ -213,13 +249,8 @@ export const fullSetup = function() {
     setupDefaultDecoder("name_translations", ["name/translations"], [], [], [Dbm.commands.callFunction(connectTranslations, [Dbm.core.source.event("item"), "name/translations", "name/translated", "name"])]);
     setupDefaultDecoder("title_translations", ["title/translations"], [], [], [Dbm.commands.callFunction(connectTranslations, [Dbm.core.source.event("item"), "title/translations", "title/translated", "title"])]);
 
-    let linkUpMenu = function(aItem) {
-        console.log("linkUpMenu");
-        console.log(aItem);
-    }
-
     setupDefaultDecoder("menuLocation", ["identifier"], ["menu"], []);
-    setupDefaultDecoder("menu", ["order"], [], ["menuItems"], [Dbm.commands.callFunction(linkUpMenu, [Dbm.core.source.event("item")])]);
+    setupDefaultDecoder("menu", ["order"], [], ["menuItems"], [createLinkUpOrderCommand()]);
     setupDefaultDecoder("menuItem", ["label", "link"], [], []);
 
     setupDefaultDecoder("review", ["rating", "from", "description", "date"], ["source"], []);

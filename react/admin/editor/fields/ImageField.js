@@ -24,54 +24,56 @@ export default class ImageField extends Dbm.react.BaseObject {
 
         Dbm.flow.addUpdateCommand(editorData.properties.data, Dbm.commands.callFunction(this._objectChangedBound));
 
-        let imageElement = React.createElement("div", {className: "flex-row small-item-spacing"},
-            React.createElement("div", {className: "flex-row-item flex-no-resize"},
-                React.createElement(Dbm.react.image.WidthScaledImage, {"image": Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName), targetWidth: 120, className: "editor-preview background-contain"}),
-            ),
-            React.createElement("div", {className: "flex-row-item flex-resize"},
-                Dbm.react.text.text(Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".url")),
-                React.createElement("div", {className: "spacing small"}),
-                React.createElement("div", {},
-                    React.createElement(Dbm.react.area.HasData, {check: Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".id"), checkType: "invert/default"},
-                        React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._addToLibrary.bind(this))},
-                            React.createElement("div", {className: "action-button action-button-padding"},
-                                "Add to library"
-                            )
-                        )
-                            
-                    ),
-                    React.createElement(Dbm.react.area.HasData, {check: Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".id")},
-                        React.createElement(Dbm.react.form.FormField, {value: this.item.properties.altText, className: "standard-field standard-field-padding full-width"}),
-                        React.createElement("div", {className: "spacing micro"}),
-                        React.createElement("div", {className: "flex-row small-item-spacing"},
-                            React.createElement("div", {className: "flex-row-item"},
-                                React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._generateAltText.bind(this))},
-                                    React.createElement("div", {className: "action-button action-button-padding"},
-                                        "Generate"
-                                    )
-                                )
-                            ),
-                            React.createElement("div", {className: "flex-row-item"},
-                                React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._saveAltTextToLibrary.bind(this))},
-                                    React.createElement("div", {className: "action-button action-button-padding"},
-                                        "Save to library"
-                                    )
-                                )
-                            ),
-                            React.createElement("div", {className: "flex-row-item flex-resize"}),
-                            React.createElement("div", {className: "flex-row-item"},
-                                React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._updateFromLibrary.bind(this))},
-                                    React.createElement("div", {className: "action-button action-button-padding"},
-                                        "Update from library"
-                                    )
-                                )
-                            )
-                        )
-                    )
+        let imageElement = Dbm.react.div("file-drop-area file-drop-area-padding",
+            React.createElement("div", {className: "flex-row small-item-spacing"},
+                React.createElement("div", {className: "flex-row-item flex-no-resize"},
+                    React.createElement(Dbm.react.image.WidthScaledImage, {"image": Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName), targetWidth: 120, className: "editor-preview background-contain"}),
                 ),
-            ),
-            React.createElement("div", {className: "flex-row-item flex-no-resize"},
-                React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+                React.createElement("div", {className: "flex-row-item flex-resize"},
+                    Dbm.react.text.text(Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".url")),
+                    React.createElement("div", {className: "spacing small"}),
+                    React.createElement("div", {},
+                        React.createElement(Dbm.react.area.HasData, {check: Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".id"), checkType: "invert/default"},
+                            React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._addToLibrary.bind(this))},
+                                React.createElement("div", {className: "action-button action-button-padding"},
+                                    "Add to library"
+                                )
+                            )
+                                
+                        ),
+                        React.createElement(Dbm.react.area.HasData, {check: Dbm.react.source.contextVariable("moduleData.editorData.data." + fieldName + ".id")},
+                            React.createElement(Dbm.react.form.FormField, {value: this.item.properties.altText, className: "standard-field standard-field-padding full-width"}),
+                            React.createElement("div", {className: "spacing micro"}),
+                            React.createElement("div", {className: "flex-row small-item-spacing"},
+                                React.createElement("div", {className: "flex-row-item"},
+                                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._generateAltText.bind(this))},
+                                        React.createElement("div", {className: "action-button action-button-padding"},
+                                            "Generate"
+                                        )
+                                    )
+                                ),
+                                React.createElement("div", {className: "flex-row-item"},
+                                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._saveAltTextToLibrary.bind(this))},
+                                        React.createElement("div", {className: "action-button action-button-padding"},
+                                            "Save to library"
+                                        )
+                                    )
+                                ),
+                                React.createElement("div", {className: "flex-row-item flex-resize"}),
+                                React.createElement("div", {className: "flex-row-item"},
+                                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callFunction(this._updateFromLibrary.bind(this))},
+                                        React.createElement("div", {className: "action-button action-button-padding"},
+                                            "Update from library"
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                ),
+                React.createElement("div", {className: "flex-row-item flex-no-resize"},
+                    React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+                )
             )
         );
 

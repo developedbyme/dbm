@@ -90,3 +90,7 @@
 .flex-row > .quarter {
 	width: 25%;
 }
+
+.flex-row > .width-20 {
+	width: 20%;
+}
