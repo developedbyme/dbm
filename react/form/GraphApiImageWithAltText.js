@@ -7,7 +7,6 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
 
         let valueProperty = this.getDynamicProp("value", {});
 
-        this._callback_fileChangedBound = this._callback_fileChanged.bind(this);
         this._altTextChangedBound = this._altTextChanged.bind(this);
 
         Dbm.flow.addUpdateCommand(valueProperty, this._getScopedCallFunctionCommand(this._valueUpdated));
@@ -64,7 +63,15 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
                     ),
                 ),
                 React.createElement("div", {className: "flex-row-item flex-no-resize"},
-                    React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+                    React.createElement(Dbm.react.interaction.ConfirmButton, {"command": this._getScopedCallFunctionCommand(this.removeImage, [])},
+                        React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/remove-image.svg", "className": "background-contain text-row-icon icon-color:action cursor-pointer"}),
+                        React.createElement("div", {"data-slot": "confirm", className: "absolute-container cursor-pointer", title: "Click to remove"},
+                            React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/remove-image.svg", "className": "background-contain text-row-icon hover-icon icon-color:remove-action cursor-pointer"}),
+                            React.createElement("div", {className:"centered-tip-text no-pointer-events"},
+                                "Remove image?"
+                            )
+                        )
+                    )
                 )
             )
         );
@@ -75,7 +82,7 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
         let uploadElement = React.createElement(Dbm.react.form.FileDropArea, {"skipClick": true, changeCommands: this._getScopedCallFunctionCommand(this.uploadImage, [Dbm.core.source.event("0")])},
             React.createElement("div", {className: "flex-row"},
                 React.createElement("div", {className: "flex-resize half"},
-                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callScopedFunction(Dbm.react.source.contextVariable("fileSelection").addLogs(), "selectFiles")}, 
+                    React.createElement(Dbm.react.interaction.CommandButton, {command: Dbm.commands.callScopedFunction(Dbm.react.source.contextVariable("fileSelection"), "selectFiles")}, 
                         React.createElement("div", {className: "file-drop-area-padding"},
                             React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/upload.svg", "className": "file-drop-area-icon background-contain"}),
                             Dbm.react.spacing("micro"),
@@ -152,7 +159,7 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
 
         let graphApi = Dbm.getInstance().repository.getItem("graphApi").controller;
 
-        let request = graphApi.requestData("admin/altText", {"id": this.item.value.id});
+        let request = graphApi.requestData("admin/altText", {"id": this.getDynamicProp("value").value.id});
         Dbm.flow.addUpdateCommandWhenMatched(request.properties.status, Dbm.loading.LoadingStatus.LOADED, Dbm.commands.callFunction(this._altTextLoaded.bind(this), [request]));
 
     }
@@ -209,16 +216,6 @@ export default class GraphApiImageWithAltText extends Dbm.react.BaseObject {
             let newValue = {...value};
             newValue.altText = this.item.altText;
             this.getDynamicProp("value").getMostUpstreamProperty().value = newValue;
-        }
-    }
-
-    _callback_fileChanged(aEvent) {
-        console.log("_callback_fileChanged");
-        console.log(aEvent, aEvent.target.files);
-
-        let files = aEvent.target.files;
-        if(files.length > 0) {
-            this.uploadImage(files[0]);
         }
     }
 

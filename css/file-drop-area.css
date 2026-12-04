@@ -5,6 +5,7 @@
     box-sizing: border-box;
 }
 
+.drop-file-highlight .file-drop-area,
 .file-drop-area.drop-file-highlight {
     border: 1px solid var(--file-drop-area-highlight-border-color, #58f09f);
     background-color: var(--file-drop-area-highligh-background-color, #9dffcb);

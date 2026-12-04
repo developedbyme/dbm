@@ -6,7 +6,7 @@ export default class SelectedImage extends Dbm.react.BaseObject {
         super._construct();
 
         let id = this.getPropValue("id");
-        this.item.requireProperty("item", null);
+        this.item.requireProperty("item", Dbm.repository.getItem(id));
         this.item.requireProperty("loaded", false);
 
         let graphApi = Dbm.getInstance().repository.getItem("graphApi").controller;
@@ -21,24 +21,22 @@ export default class SelectedImage extends Dbm.react.BaseObject {
     }
 
     _dataLoaded(aRequest) {
-        console.log("_dataLoaded");
-        console.log(aRequest);
-
-        this.item.item = aRequest.items[0];
-
         this.item.loaded = true;
     }
 
     _renderMainElement() {
-        return React.createElement("div", {}, 
+        return this._createMainElement("div", {}, 
             React.createElement(Dbm.react.area.HasData, {check: this.item.properties.item}, 
                 React.createElement(Dbm.react.context.AddItemToContext, {item: this.item.properties.item},
                     React.createElement("div", {className: "flex-row small-item-spacing"},
-                        React.createElement("div", {className: "flex-row-item flex-no-resize"},
+                        React.createElement("div", {className: "flex-no-resize"},
                             React.createElement(Dbm.react.image.WidthScaledImage, {"image": Dbm.react.source.contextVariable("item"), targetWidth: 120, className: "editor-preview background-contain"}),
                         ),
-                        React.createElement("div", {className: "flex-row-item flex-resize", style: {wordBreak: "break-word", overflowWrap: "break-word"}},
-                            Dbm.react.text.text(Dbm.react.source.contextVariable("item.url"))
+                        React.createElement("div", {className: "flex-resize"},
+                            Dbm.react.text.text(Dbm.react.source.item("name")),
+                            React.createElement("div", {className: "image-url-description", style: {wordBreak: "break-word", overflowWrap: "break-word"}},
+                                Dbm.react.text.text(Dbm.react.source.item("url"))
+                            )
                         )
                     )
                 )

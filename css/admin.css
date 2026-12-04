@@ -201,3 +201,35 @@
     backdrop-filter: blur(5px);
     background-color: rgba(0, 0, 0, 0.2);
 }
+
+.image-url-description {
+    font-size: 10px;
+    word-break: "break-word";
+    overflow-wrap: "break-word";
+}
+
+.admin-image-dropdown-menu {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-sizing: border-box;
+    border: 1px solid #CDCDCD;
+    box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.admin-image-dropdown-menu-row-padding {
+    padding: 8px 16px;
+}
+
+.admin-image-dropdown {
+    box-sizing: border-box;
+}
+
+.match-admin-field .admin-image-dropdown {
+    width: 42px;
+    height: 42px;
+}
+
+.admin-image-dropdown-padding {
+    padding: 4px;
+}

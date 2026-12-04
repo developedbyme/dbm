@@ -15,7 +15,15 @@ export default class GraphApiImage extends Dbm.react.BaseObject {
                     Dbm.react.admin.SelectedImage.el({id: value})
                 ),
                 Dbm.react.div("flex-no-resize",
-                    React.createElement("div", {onClick: () => {this.removeImage()}}, "Remove")
+                    React.createElement(Dbm.react.interaction.ConfirmButton, {"command": this._getScopedCallFunctionCommand(this.removeImage, [])},
+                        React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/remove-image.svg", "className": "background-contain text-row-icon icon-color:action cursor-pointer"}),
+                        React.createElement("div", {"data-slot": "confirm", className: "absolute-container cursor-pointer", title: "Click to remove"},
+                            React.createElement(Dbm.react.image.Image, {"src": "/assets/img/icons/remove-image.svg", "className": "background-contain text-row-icon hover-icon icon-color:remove-action cursor-pointer"}),
+                            React.createElement("div", {className:"centered-tip-text no-pointer-events"},
+                                "Remove image?"
+                            )
+                        )
+                    )
                 )
             )
         );

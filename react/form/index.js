@@ -22,6 +22,7 @@ export {default as Url} from "./Url.js";
 export {default as Link} from "./Link.js";
 export {default as EditableContent} from "./EditableContent.js";
 export {default as GraphApiImageWithAltText} from "./GraphApiImageWithAltText.js";
+export {default as GraphApiImageDropdownWithAltText} from "./GraphApiImageDropdownWithAltText.js";
 
 export * as dateselector from "./dateselector/index.js";
 

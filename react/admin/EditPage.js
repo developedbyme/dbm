@@ -243,7 +243,7 @@ export default class EditPage extends Dbm.react.BaseObject {
                         React.createElement("div", {className: "spacing standard"}),
                         React.createElement(Dbm.react.form.LabelledArea, {label: "Main image"}, 
                             React.createElement(Dbm.react.admin.editorsgroup.EditRelation, {"direction": "in", "relationType": "isMainImageFor", "objectType": "image"},
-                                React.createElement(Dbm.react.form.GraphApiImage, {value: Dbm.react.source.contextVariable("valueEditor.editValue.value"), "objectType": "page", "encoding": "title", nameField: "title", className: "standard-field standard-field-padding full-width"})
+                                React.createElement(Dbm.react.form.GraphApiImage, {value: Dbm.react.source.contextVariable("valueEditor.editValue.value"), "objectType": "page", "encoding": "title", nameField: "title", className: "full-width"})
                             )
                         ),
                         React.createElement("div", {className: "spacing standard"}),

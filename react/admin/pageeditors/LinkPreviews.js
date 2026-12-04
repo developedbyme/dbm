@@ -58,7 +58,7 @@ export default class LinkPreview extends Dbm.react.BaseObject {
                                 React.createElement("div", {},
                                     React.createElement(Dbm.react.form.LabelledArea, {label: "Image (if different from page main image)"}), 
                                     React.createElement(Dbm.react.admin.editorsgroup.EditRelation, {"direction": "in", "relationType": "isMainImageFor", "objectType": "image"},
-                                        React.createElement(Dbm.react.form.GraphApiImage, {value: Dbm.react.source.contextVariable("valueEditor.editValue.value"), "encoding": "title", nameField: "title", className: "standard-field standard-field-padding full-width"})
+                                        React.createElement(Dbm.react.form.GraphApiImage, {value: Dbm.react.source.contextVariable("valueEditor.editValue.value"), "encoding": "title", nameField: "title", className: "full-width"})
                                     ),
                                     React.createElement("div", {className: "spacing small"}), 
                                     React.createElement(Dbm.react.form.LabelledArea, {label: "Title (if different from page title)"}), 
